@@ -1,12 +1,62 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c5xhql728kilw"]
+
+[ext_resource type="Texture2D" uid="uid://c6fsmayspymp1" path="res://assets/art/placeholder/ground.png" id="1_ground"]
+[ext_resource type="Texture2D" uid="uid://dnbm4rbvupn5k" path="res://assets/art/placeholder/wall.png" id="2_wall"]
+[ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://entities/ledge_point/ledge_point.tscn" id="4_ledge"]
+[ext_resource type="PackedScene" path="res://entities/grapple_point/grapple_point.tscn" id="5_grapple"]
 
 [sub_resource type="GDScript" id="GDScript_test"]
 resource_name = "test_movement_gd"
 script/source = "extends Node2D
 
+@onready var tile_map: TileMapLayer = $TileMapLayer
+
 func _ready() -> void:
-	pass
+	# Ground: y=15, x=0..29
+	for x in range(30):
+		tile_map.set_cell(Vector2i(x, 15), 0, Vector2i(0, 0))
+	# Wall for wall-slide: x=6, y=12..14
+	for y in range(12, 15):
+		tile_map.set_cell(Vector2i(6, y), 1, Vector2i(0, 0))
+	# Ledge: x=8..10, y=14
+	for x in range(8, 11):
+		tile_map.set_cell(Vector2i(x, 14), 1, Vector2i(0, 0))
+	# Grapple platform: x=13..15, y=14
+	for x in range(13, 16):
+		tile_map.set_cell(Vector2i(x, 14), 1, Vector2i(0, 0))
 "
 
-[node name="TestMovement" type="Node2D"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ground"]
+texture = ExtResource("1_ground")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wall"]
+texture = ExtResource("2_wall")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_test"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 4
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_ground")
+sources/1 = SubResource("TileSetAtlasSource_wall")
+
+[node name="TestMovement" type="Node2D" unique_id=66110425]
 script = SubResource("GDScript_test")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1359796608]
+tile_set = SubResource("TileSet_test")
+
+[node name="Player" parent="." unique_id=533807746 instance=ExtResource("3_player")]
+position = Vector2(160, 440)
+
+[node name="LedgePoint" parent="." unique_id=420052581 instance=ExtResource("4_ledge")]
+position = Vector2(352, 432)
+
+[node name="GrapplePoint" parent="." unique_id=1055599494 instance=ExtResource("5_grapple")]
+position = Vector2(448, 432)

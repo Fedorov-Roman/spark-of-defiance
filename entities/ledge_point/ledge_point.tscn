@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(32, 8)
+
+[node name="LedgePoint" type="Area2D"]
+collision_layer = 2048
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="HangPos" type="Marker2D" parent="."]
+position = Vector2(0, -20)
+
+[node name="StandPos" type="Marker2D" parent="."]
+position = Vector2(0, -14)
